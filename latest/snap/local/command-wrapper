@@ -1,0 +1,20 @@
+#!/bin/bash
+set -e
+
+ARGS=""
+
+# Read port configuration from snap config
+WEB_PORT=$(snapctl get web.listen-port)
+RABBIT_URL=$(snapctl get rabbit.url)
+
+# Apply port configuration if set
+if [ -n "$WEB_PORT" ]; then
+    ARGS="$ARGS --web.listen-address=:$WEB_PORT"
+fi
+
+# Apply RabbitMQ URL configuration if set
+if [ -n "$RABBIT_URL" ]; then
+    export RABBIT_URL="$RABBIT_URL"
+fi
+
+exec "$SNAP/bin/rabbitmq_exporter" $ARGS

@@ -1,0 +1,63 @@
+name: rabbitmq-exporter
+version: '1.0.0'
+summary: Prometheus RabbitMQ Exporter
+description: |
+  The RabbitMQ Exporter exposes RabbitMQ metrics to Prometheus by querying
+  the RabbitMQ management API.
+
+  Key features:
+  - Exports RabbitMQ queue, exchange, and node metrics
+  - Supports RabbitMQ management API authentication
+  - Configurable scrape targets
+
+  Default ports:
+  - Metrics endpoint: 9419
+
+  Port configuration:
+  - snap set rabbitmq-exporter web.listen-port=PORT
+
+  RabbitMQ connection:
+  - snap set rabbitmq-exporter rabbit.url=http://user:password@localhost:15672
+
+contact: snapstore@canonical.com
+base: core24
+platforms:
+  amd64:
+  arm64:
+confinement: strict
+
+apps:
+  rabbitmq-exporter:
+    daemon: simple
+    command: command-wrapper
+    install-mode: disable
+    restart-condition: on-failure
+    plugs:
+      - network
+      - network-bind
+
+parts:
+  wrapper:
+    plugin: dump
+    source: ./snap
+    source-type: local
+    override-build: |
+      mkdir -p $CRAFT_PART_INSTALL/meta/hooks
+      cp local/command-wrapper $CRAFT_PART_INSTALL/
+      cp hooks/configure $CRAFT_PART_INSTALL/meta/hooks/configure
+      chmod +x $CRAFT_PART_INSTALL/meta/hooks/configure
+
+  rabbitmq-exporter:
+    plugin: go
+    source: https://github.com/kbudde/rabbitmq_exporter.git
+    source-type: git
+    source-tag: v1.0.0
+    source-depth: 1
+    build-snaps:
+      - go/1.25/stable
+    build-environment:
+      - CGO_ENABLED: "0"
+      - GOOS: linux
+    override-build: |
+      craftctl default
+      strip -s $CRAFT_PART_INSTALL/bin/*
