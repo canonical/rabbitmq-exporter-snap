@@ -1,5 +1,10 @@
 name: rabbitmq-exporter
+title: RabbitMQ Exporter
 version: '1.0.0'
+license: Apache-2.0
+website: https://github.com/kbudde/rabbitmq_exporter
+source-code: https://github.com/canonical/rabbitmq-exporter-snap
+issues: https://github.com/canonical/rabbitmq-exporter-snap/issues
 summary: Prometheus RabbitMQ Exporter
 description: |
   The RabbitMQ Exporter exposes RabbitMQ metrics to Prometheus by querying
@@ -44,6 +49,7 @@ parts:
     override-build: |
       mkdir -p $CRAFT_PART_INSTALL/meta/hooks
       cp local/command-wrapper $CRAFT_PART_INSTALL/
+      chmod +x $CRAFT_PART_INSTALL/command-wrapper
       cp hooks/configure $CRAFT_PART_INSTALL/meta/hooks/configure
       chmod +x $CRAFT_PART_INSTALL/meta/hooks/configure
 
