@@ -1,20 +1,30 @@
 #!/bin/bash
 set -e
 
-ARGS=""
-
-# Read port configuration from snap config
+# Read configuration from snap config
 WEB_PORT=$(snapctl get web.listen-port)
 RABBIT_URL=$(snapctl get rabbit.url)
+RABBIT_USER=$(snapctl get rabbit.user)
+RABBIT_PASSWORD=$(snapctl get rabbit.password)
 
-# Apply port configuration if set
+# rabbitmq_exporter is configured entirely via environment variables
+
+# Apply port (PUBLISH_PORT) if set
 if [ -n "$WEB_PORT" ]; then
-    ARGS="$ARGS --web.listen-address=:$WEB_PORT"
+    export PUBLISH_PORT="$WEB_PORT"
 fi
 
-# Apply RabbitMQ URL configuration if set
+# Apply RabbitMQ management API connection settings if set
 if [ -n "$RABBIT_URL" ]; then
     export RABBIT_URL="$RABBIT_URL"
 fi
 
-exec "$SNAP/bin/rabbitmq_exporter" $ARGS
+if [ -n "$RABBIT_USER" ]; then
+    export RABBIT_USER="$RABBIT_USER"
+fi
+
+if [ -n "$RABBIT_PASSWORD" ]; then
+    export RABBIT_PASSWORD="$RABBIT_PASSWORD"
+fi
+
+exec "$SNAP/bin/rabbitmq_exporter"

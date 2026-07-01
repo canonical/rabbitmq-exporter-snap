@@ -13,11 +13,11 @@ description: |
   Default ports:
   - Metrics endpoint: 9419
 
-  Port configuration:
+  Configuration:
   - snap set rabbitmq-exporter web.listen-port=PORT
-
-  RabbitMQ connection:
-  - snap set rabbitmq-exporter rabbit.url=http://user:password@localhost:15672
+  - snap set rabbitmq-exporter rabbit.url=http://127.0.0.1:15672
+  - snap set rabbitmq-exporter rabbit.user=guest
+  - snap set rabbitmq-exporter rabbit.password=guest
 
 contact: snapstore@canonical.com
 base: core24
