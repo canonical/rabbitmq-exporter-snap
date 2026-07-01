@@ -52,6 +52,8 @@ parts:
       chmod +x $CRAFT_PART_INSTALL/command-wrapper
       cp hooks/configure $CRAFT_PART_INSTALL/meta/hooks/configure
       chmod +x $CRAFT_PART_INSTALL/meta/hooks/configure
+      cp hooks/default-configure $CRAFT_PART_INSTALL/meta/hooks/default-configure
+      chmod +x $CRAFT_PART_INSTALL/meta/hooks/default-configure
 
   rabbitmq-exporter:
     plugin: go

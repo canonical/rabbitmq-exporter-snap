@@ -1,0 +1,8 @@
+#!/bin/bash
+set -e
+
+# Set default configuration values on first install
+snapctl set web.listen-port=9419
+snapctl set rabbit.url=http://127.0.0.1:15672
+snapctl set rabbit.user=guest
+snapctl set rabbit.password=guest
