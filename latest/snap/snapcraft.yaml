@@ -24,7 +24,7 @@ description: |
   - snap set rabbitmq-exporter rabbit.user=guest
   - snap set rabbitmq-exporter rabbit.password=guest
 
-contact: snapstore@canonical.com
+contact: michael.dmitry@canonical.com
 base: core24
 platforms:
   amd64:
