@@ -1,7 +1,7 @@
 name: rabbitmq-exporter
 title: RabbitMQ Exporter
 version: '1.0.0'
-license: Apache-2.0
+license: MIT
 website: https://github.com/kbudde/rabbitmq_exporter
 source-code: https://github.com/canonical/rabbitmq-exporter-snap
 issues: https://github.com/canonical/rabbitmq-exporter-snap/issues
